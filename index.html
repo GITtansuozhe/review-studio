@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Review Studio · 评论工坊｜商品评论生成器</title>
+    <meta
+      name="description"
+      content="为产品测试、界面演示和占位数据生成自然的英文商品评论。六种风格、随机英文姓名与邮箱、UTC 时间，支持下载 8 列评论导入表格与 JSON / TXT 导出。"
+    />
+    <meta property="og:title" content="Review Studio · 评论工坊" />
+    <meta
+      property="og:description"
+      content="六种口吻的英文商品评论生成器：随机英文姓名与邮箱、UTC 时间，支持 8 列评论导入表格与 JSON / TXT 导出，纯本地运行。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f3eee4" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">跳到评论生成器</a>
+
+    <noscript>
+      <div class="noscript-banner">这个工具需要启用 JavaScript 才能生成评论。</div>
+    </noscript>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Review Studio 评论工坊首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M16 3.5c.72 5.83 2.78 9.37 8.9 11.45.78.27.78 1.37 0 1.64C18.78 18.67 16.72 22.2 16 28.02c-.09.7-1.1.7-1.19 0-.73-5.82-2.79-9.35-8.9-11.43a.86.86 0 0 1 0-1.64c6.11-2.08 8.17-5.62 8.9-11.45.09-.7 1.1-.7 1.19 0Z"
+                fill="currentColor"
+              />
+              <circle cx="25.4" cy="6.3" r="2.1" fill="#e2764f" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Review Studio</span>
+            <span class="brand-cn">评论工坊</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="辅助导航">
+          <span class="privacy-pill">
+            <span class="privacy-dot" aria-hidden="true"></span>
+            本地运行 · 数据不上传
+          </span>
+          <button class="guide-button" type="button" id="openGuide">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5" />
+              <path
+                d="M7.9 7.78a2.19 2.19 0 0 1 4.26.76c0 1.42-1.58 1.7-2.12 2.52"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <circle cx="10.02" cy="13.92" r=".92" fill="currentColor" />
+            </svg>
+            使用说明
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-star" aria-hidden="true">✳</span>
+              REVIEW STUDIO
+              <span class="eyebrow-slash" aria-hidden="true">/</span>
+              测试与演示素材
+            </p>
+            <h1 id="hero-title">
+              把一条评论，<br />
+              写出<span class="highlight">六种口吻</span>。
+            </h1>
+            <p class="hero-lead">
+              为商品测试、界面演示和占位数据生成自然的英文评论。选风格、定评分、设时间，一键带走。
+            </p>
+            <ul class="hero-points" aria-label="核心能力">
+              <li><span class="point-dot" aria-hidden="true"></span>6 种评论口吻</li>
+              <li><span class="point-dot" aria-hidden="true"></span>随机英文姓名与邮箱</li>
+              <li><span class="point-dot" aria-hidden="true"></span>UTC 时间 · JSON / CSV / TXT</li>
+            </ul>
+          </div>
+
+          <div class="hero-stage" aria-hidden="true">
+            <div class="hero-blob"></div>
+            <div class="hero-back-card"></div>
+            <article class="hero-ticket" lang="en">
+              <div class="ticket-head">
+                <span class="ticket-stars">★★★★★</span>
+                <span class="ticket-tag">CASUAL</span>
+              </div>
+              <p class="ticket-title">Honestly, it’s a keeper</p>
+              <p class="ticket-body">
+                “I've been using the Aurora Desk Lamp for a couple of weeks now, and it's slotted
+                into my routine without any fuss.”
+              </p>
+              <div class="ticket-rule"></div>
+              <div class="ticket-person-row">
+                <span class="ticket-avatar">OB</span>
+                <span class="ticket-person">
+                  <strong>Olivia Bennett</strong>
+                  <span>olivia.bennett@example.com</span>
+                </span>
+              </div>
+              <div class="ticket-date">2026-12-11 06:08:22 UTC</div>
+            </article>
+            <div class="hero-stamp">
+              <span class="stamp-small">ENGLISH · UTC</span>
+              <span class="stamp-big">6 tones</span>
+              <span class="stamp-small">1 click ✦</span>
+            </div>
+            <span class="hero-spark hero-spark-one">✦</span>
+            <span class="hero-spark hero-spark-two">✧</span>
+          </div>
+        </section>
+
+        <section class="workspace" id="workspace" aria-label="评论生成器">
+          <aside class="config-panel" aria-labelledby="config-title">
+            <div class="panel-head">
+              <div>
+                <p class="kicker">SET THE BRIEF</p>
+                <h2 id="config-title">配置规则</h2>
+              </div>
+              <button class="reset-button" type="button" id="resetButton">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4.2 6.75A6.5 6.5 0 1 1 3.5 10"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M4.55 3.4v3.55H8.1"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                重置
+              </button>
+            </div>
+
+            <form id="reviewForm" novalidate>
+              <div class="form-section" role="group" aria-labelledby="sec-product">
+                <div class="section-head">
+                  <span class="step-no" aria-hidden="true">01</span>
+                  <h3 id="sec-product">商品信息</h3>
+                  <span class="optional-tag">可选</span>
+                </div>
+
+                <label class="field">
+                  <span class="field-label"
+                    >商品名称 / 链接 <span class="field-lang" aria-hidden="true">EN</span></span
+                  >
+                  <input
+                    type="text"
+                    id="productName"
+                    name="productName"
+                    placeholder="粘贴商品链接，或填写英文名"
+                    maxlength="300"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="productHint productHelp"
+                  />
+                </label>
+                <p class="product-hint" id="productHint" role="status" hidden></p>
+
+                <div class="field-stack">
+                  <label class="field">
+                    <span class="field-label">商品品类</span>
+                    <select id="category" name="category"></select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label"
+                      >卖点关键词 <span class="field-lang" aria-hidden="true">EN</span></span
+                    >
+                    <input
+                      type="text"
+                      id="keywords"
+                      name="keywords"
+                      placeholder="compact design, easy to use"
+                      maxlength="200"
+                      autocomplete="off"
+                      spellcheck="false"
+                    />
+                  </label>
+                </div>
+                <p class="helper" id="productHelp">
+                  商品名支持粘贴完整链接、<code>products/...</code> URL 标识符或英文名称（仅本地解析，不联网）。表格的 <code>product_handle</code> 优先取链接中的真实标识，只填普通名称时自动生成小写 slug；卖点留空则按品类挑选。
+                </p>
+                <label class="field photo-field">
+                  <span class="field-label">评论配图链接（可选）</span>
+                  <textarea
+                    id="photoUrls"
+                    name="photoUrls"
+                    rows="2"
+                    maxlength="2000"
+                    placeholder="每行一个 https:// 图片链接，留空则 photo_url 为空"
+                    spellcheck="false"
+                    aria-describedby="photoHelp"
+                  ></textarea>
+                </label>
+                <p class="helper" id="photoHelp">
+                  对应表格的 <code>photo_url</code> 列。每行一个 http(s) 图片链接（最多 20 个），生成时均匀分配；留空则导出为空。
+                </p>
+              </div>
+
+              <div class="form-section" role="group" aria-labelledby="sec-style">
+                <div class="section-head">
+                  <span class="step-no" aria-hidden="true">02</span>
+                  <h3 id="sec-style">评论风格</h3>
+                  <span class="hint-tag">可多选 · 自动混搭</span>
+                </div>
+                <div
+                  class="style-grid"
+                  id="styleGrid"
+                  role="group"
+                  aria-labelledby="sec-style"
+                  aria-describedby="styleError"
+                ></div>
+                <p class="field-error" id="styleError" role="alert" hidden>
+                  请至少选择一种评论风格。
+                </p>
+              </div>
+
+              <div class="form-section" role="group" aria-labelledby="sec-rating">
+                <div class="section-head">
+                  <span class="step-no" aria-hidden="true">03</span>
+                  <h3 id="sec-rating">评分与数量</h3>
+                </div>
+
+                <div class="field">
+                  <span class="field-label" id="ratingLabel">评分</span>
+                  <div class="rating-row" id="ratingRow" role="group" aria-labelledby="ratingLabel">
+                    <button
+                      class="rating-chip"
+                      type="button"
+                      data-rating="random"
+                      aria-pressed="true"
+                    >
+                      随机
+                    </button>
+                    <button
+                      class="rating-chip"
+                      type="button"
+                      data-rating="5"
+                      aria-pressed="false"
+                      aria-label="固定为 5 星"
+                    >
+                      5<span aria-hidden="true">★</span>
+                    </button>
+                    <button
+                      class="rating-chip"
+                      type="button"
+                      data-rating="4"
+                      aria-pressed="false"
+                      aria-label="固定为 4 星"
+                    >
+                      4<span aria-hidden="true">★</span>
+                    </button>
+                    <button
+                      class="rating-chip"
+                      type="button"
+                      data-rating="3"
+                      aria-pressed="false"
+                      aria-label="固定为 3 星"
+                    >
+                      3<span aria-hidden="true">★</span>
+                    </button>
+                    <button
+                      class="rating-chip"
+                      type="button"
+                      data-rating="2"
+                      aria-pressed="false"
+                      aria-label="固定为 2 星"
+                    >
+                      2<span aria-hidden="true">★</span>
+                    </button>
+                    <button
+                      class="rating-chip"
+                      type="button"
+                      data-rating="1"
+                      aria-pressed="false"
+                      aria-label="固定为 1 星"
+                    >
+                      1<span aria-hidden="true">★</span>
+                    </button>
+                  </div>
+                  <p class="helper" id="ratingHint">
+                    随机模式按权重搭配评分，以 4 至 5 星为主，并保留少量中差评。
+                  </p>
+                </div>
+
+                <div class="field quantity-field">
+                  <div class="field-label-row">
+                    <label class="field-label" for="reviewCount">生成数量</label>
+                    <output class="count-output" id="countOutput" for="reviewCount">10 条</output>
+                  </div>
+                  <input
+                    type="range"
+                    id="reviewCount"
+                    name="reviewCount"
+                    min="1"
+                    max="50"
+                    step="1"
+                    value="10"
+                  />
+                  <div class="range-scale" aria-hidden="true">
+                    <span>1</span>
+                    <span>25</span>
+                    <span>50</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section" role="group" aria-labelledby="sec-date">
+                <div class="section-head">
+                  <span class="step-no" aria-hidden="true">04</span>
+                  <h3 id="sec-date">评论时间（UTC）</h3>
+                  <span class="hint-tag">随机到时、分、秒</span>
+                </div>
+                <div class="date-grid">
+                  <label class="field">
+                    <span class="field-label">开始日期</span>
+                    <input
+                      type="date"
+                      id="startDate"
+                      name="startDate"
+                      min="2000-01-01"
+                      max="2099-12-31"
+                      required
+                    />
+                  </label>
+                  <span class="date-arrow" aria-hidden="true">→</span>
+                  <label class="field">
+                    <span class="field-label">结束日期</span>
+                    <input
+                      type="date"
+                      id="endDate"
+                      name="endDate"
+                      min="2000-01-01"
+                      max="2099-12-31"
+                      required
+                    />
+                  </label>
+                </div>
+                <p class="helper time-helper">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5" />
+                    <path
+                      d="M10 6.1v4.2l2.7 1.55"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  输出格式：<code>2026-12-11 06:08:22 UTC</code>
+                </p>
+              </div>
+
+              <div class="form-error" id="formError" role="alert" hidden></div>
+
+              <button class="generate-button" type="submit" id="generateButton">
+                <span class="generate-button-main">
+                  <span class="generate-spark" aria-hidden="true">✦</span>
+                  <span id="generateLabel">生成 10 条评论</span>
+                </span>
+                <span class="shortcut-hint" id="shortcutHint" aria-hidden="true">⌘ ↵</span>
+              </button>
+
+              <p class="form-privacy">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect
+                    x="4.6"
+                    y="8.8"
+                    width="10.8"
+                    height="7.8"
+                    rx="2.1"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M7.1 8.8V6.7a2.9 2.9 0 0 1 5.8 0v2.1"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                内容只在当前浏览器内生成，不会上传或保存。
+              </p>
+            </form>
+          </aside>
+
+          <section class="results-panel" aria-labelledby="results-title">
+            <div class="results-head">
+              <div class="results-heading">
+                <p class="kicker">THE REVIEWS</p>
+                <div class="results-title-row">
+                  <h2 id="results-title">生成结果</h2>
+                  <span class="count-badge" id="resultCount">10 条</span>
+                </div>
+              </div>
+
+              <div class="results-actions">
+                <button class="ghost-button" type="button" id="copyAllButton">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <rect
+                      x="7.2"
+                      y="7.2"
+                      width="8.3"
+                      height="8.9"
+                      rx="1.9"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M12.7 7.2V5.8A1.8 1.8 0 0 0 10.9 4H5.8A1.8 1.8 0 0 0 4 5.8v6.1a1.8 1.8 0 0 0 1.8 1.8h1.4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span id="copyAllLabel">复制 JSON</span>
+                </button>
+
+                <div class="export-wrap download-group">
+                  <button
+                    class="ghost-button download-primary"
+                    type="button"
+                    id="downloadCsvButton"
+                    title="下载 8 列 CSV 表格，可直接用 Excel 打开或导入评论系统"
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M10 3.3v8.4m0 0 3.05-3.05M10 11.7 6.95 8.65M4 14.5v.8a1.7 1.7 0 0 0 1.7 1.7h8.6a1.7 1.7 0 0 0 1.7-1.7v-.8"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span>下载表格</span>
+                  </button>
+                  <button
+                    class="ghost-button download-caret"
+                    type="button"
+                    id="exportButton"
+                    aria-label="更多导出格式"
+                    title="更多导出格式"
+                    aria-haspopup="menu"
+                    aria-controls="exportMenu"
+                    aria-expanded="false"
+                  >
+                    <svg
+                      class="chevron-icon"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m4.2 6.1 3.8 3.8 3.8-3.8"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  <div class="export-menu" id="exportMenu" role="menu" aria-labelledby="exportButton" hidden>
+                    <button class="export-item" type="button" role="menuitem" data-export="json">
+                      <span class="export-file-icon">{ }</span>
+                      <span class="export-item-copy">
+                        <strong>JSON</strong>
+                        <small>完整字段（10 个），适合开发联调</small>
+                      </span>
+                    </button>
+                    <button class="export-item" type="button" role="menuitem" data-export="csv">
+                      <span class="export-file-icon">CSV</span>
+                      <span class="export-item-copy">
+                        <strong>CSV 表格</strong>
+                        <small>8 列，适合导入与 Excel 查看</small>
+                      </span>
+                    </button>
+                    <button class="export-item" type="button" role="menuitem" data-export="txt">
+                      <span class="export-file-icon">TXT</span>
+                      <span class="export-item-copy">
+                        <strong>TXT</strong>
+                        <small>纯文本，方便快速阅读</small>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  class="ghost-button refresh-button"
+                  type="button"
+                  id="refreshButton"
+                  title="保持当前设置，再生成一批"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M16 7.1A6.55 6.55 0 0 0 4.1 6.3M4 12.9a6.55 6.55 0 0 0 11.9.8"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M16.25 3.55V7.2H12.6M3.75 16.45V12.8h3.65"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>换一批</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="results-meta" id="resultsMeta"></div>
+            <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+            <div class="review-list" id="reviewList" aria-label="生成的评论列表"></div>
+
+            <div class="results-footnote">
+              <span>按创建时间从新到旧排列。</span>
+              <span
+                >下载表格为 8 列 CSV：product_handle、rating、author、email、body、created_at、photo_url、verified_purchase。</span
+              >
+              <span>仅用于测试、演示与占位数据。姓名与邮箱均为虚构，邮箱使用 example.* 保留域名。</span>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <span class="footer-mark" aria-hidden="true">✦</span>
+          <span>
+            <strong>Review Studio</strong>
+            <small>评论工坊 · v1.2.0</small>
+          </span>
+        </div>
+        <p class="footer-disclaimer">
+          仅用于产品测试、演示和占位数据，请勿用于伪造真实用户评价或误导消费者。
+        </p>
+        <p class="footer-meta">零依赖 · 纯前端 · 不收集任何数据</p>
+      </footer>
+    </div>
+
+    <dialog class="guide-dialog" id="guideDialog" aria-labelledby="guideTitle">
+      <div class="guide-inner">
+        <div class="guide-head">
+          <div>
+            <p class="kicker">QUICK GUIDE</p>
+            <h2 id="guideTitle">三步生成一批评论</h2>
+          </div>
+          <button class="dialog-close" type="button" id="closeGuide" aria-label="关闭使用说明">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="m5 5 10 10M15 5 5 15"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <ol class="guide-steps">
+          <li>
+            <span class="guide-num">01</span>
+            <div>
+              <h3>交代商品与风格</h3>
+              <p>
+                商品名可以直接粘贴商品链接或 products/... URL 标识符，会自动还原成英文名；也可以留空。风格支持多选，生成结果会按所选风格均匀混搭。
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="guide-num">02</span>
+            <div>
+              <h3>确定评分、数量与时间</h3>
+              <p>
+                评分可选随机或固定 1 至 5 星；4 星好评会附上一句轻微缺点，读起来更可信。时间在所选 UTC 日期范围内随机。
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="guide-num">03</span>
+            <div>
+              <h3>复制或导出</h3>
+              <p>
+                点击“下载表格”导出 8 列 CSV，可直接用 Excel 打开或导入评论系统；也可从“更多格式”导出 JSON、TXT，或复制全部 JSON。每条评论右上角也可以单独复制。
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="guide-note">
+          <h3>关于这些数据</h3>
+          <ul>
+            <li>英文姓名随机组合；邮箱仅使用 example.com、example.net、example.org 保留域名，不会指向真实邮箱。</li>
+            <li>时间统一为 <code>YYYY-MM-DD HH:mm:ss UTC</code>，按 UTC 日期随机生成时、分、秒。</li>
+            <li>下载表格的 <code>product_handle</code> 来自商品链接或名称；<code>photo_url</code> 来自“评论配图链接”，未填写时为空；<code>verified_purchase</code> 固定为 <code>TRUE</code>。</li>
+            <li>全部在浏览器本地完成，不上传、不保存；刷新页面后恢复默认设置。</li>
+            <li>仅用于测试、演示和占位数据，请勿用于伪造真实用户评价或误导消费者。</li>
+          </ul>
+        </div>
+
+        <button class="generate-button guide-primary" type="button" id="closeGuidePrimary">
+          <span class="generate-button-main">
+            <span class="generate-spark" aria-hidden="true">✦</span>
+            <span>开始使用</span>
+          </span>
+        </button>
+      </div>
+    </dialog>
+
+    <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <template id="reviewCardTemplate">
+      <article class="review-card" lang="en">
+        <div class="review-card-head">
+          <div class="reviewer">
+            <span class="avatar" aria-hidden="true"></span>
+            <div class="reviewer-info">
+              <p class="reviewer-name"></p>
+              <p class="reviewer-email"></p>
+            </div>
+          </div>
+          <button class="card-copy" type="button" title="复制这条评论（JSON）">
+            <svg class="icon-copy" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect
+                x="7.2"
+                y="7.2"
+                width="8.3"
+                height="8.9"
+                rx="1.9"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M12.7 7.2V5.8A1.8 1.8 0 0 0 10.9 4H5.8A1.8 1.8 0 0 0 4 5.8v6.1a1.8 1.8 0 0 0 1.8 1.8h1.4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg class="icon-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="m4.7 10.2 3.4 3.4 7.2-7.2"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="sr-only">复制这条评论（JSON）</span>
+          </button>
+        </div>
+
+        <div class="review-card-meta">
+          <span class="style-pill">
+            <span class="style-dot" aria-hidden="true"></span>
+            <span class="style-pill-text"></span>
+          </span>
+          <span class="rating-block">
+            <span class="stars" aria-hidden="true"></span>
+            <span class="rating-number"></span>
+          </span>
+          <time class="review-time"></time>
+        </div>
+
+        <h3 class="review-title"></h3>
+        <p class="review-body"></p>
+      </article>
+    </template>
+
+    <script src="assets/review-data.js"></script>
+    <script src="assets/review-generator.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

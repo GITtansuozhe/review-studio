@@ -1,0 +1,15 @@
+{
+  "name": "review-studio",
+  "version": "1.2.0",
+  "private": true,
+  "description": "评论工坊：零依赖的英文商品评论生成器，用于测试、演示与占位数据。",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "serve": "node scripts/serve.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
