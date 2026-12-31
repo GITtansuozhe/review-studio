@@ -6,12 +6,12 @@
     <title>Review Studio · 评论工坊｜商品评论生成器</title>
     <meta
       name="description"
-      content="为产品测试、界面演示和占位数据生成自然的英文商品评论。六种风格、随机英文姓名与邮箱、UTC 时间，支持下载含商品名称的 9 列 CSV 表格与 JSON / TXT 导出。"
+      content="为产品测试、界面演示和占位数据生成自然的英文商品评论。六种风格、随机英文姓名与邮箱、UTC 时间，支持下载 8 列 CSV 表格与 JSON / TXT 导出。"
     />
     <meta property="og:title" content="Review Studio · 评论工坊" />
     <meta
       property="og:description"
-      content="六种口吻的英文商品评论生成器：随机英文姓名与邮箱、UTC 时间，支持含商品名称的 9 列 CSV 表格与 JSON / TXT 导出，纯本地运行。"
+      content="六种口吻的英文商品评论生成器：随机英文姓名与邮箱、UTC 时间，支持 8 列 CSV 表格与 JSON / TXT 导出，纯本地运行。"
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f3eee4" />
@@ -194,7 +194,7 @@
                   </label>
                 </div>
                 <p class="helper" id="productHelp">
-                  可填写英文商品名或粘贴商品链接、<code>products/...</code> 标识符（仅本地解析）。表格 A 列为商品名称，B 列为 <code>product_handle</code>。只填名称时自动生成标识符。卖点留空则按品类挑选。
+                  可填写英文商品名或粘贴商品链接、<code>products/...</code> 标识符（仅本地解析）。表格 A 列为商品标识 <code>product_handle</code>。只填名称时自动生成标识符。卖点留空则按品类挑选。
                 </p>
                 <label class="field photo-field">
                   <span class="field-label">评论配图链接（可选）</span>
@@ -437,7 +437,7 @@
                     class="ghost-button download-primary"
                     type="button"
                     id="downloadCsvButton"
-                    title="下载 9 列 CSV 表格，A 列为商品名称，B 列为商品标识"
+                    title="下载 8 列 CSV 表格，A 列为商品标识"
                   >
                     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                       <path
@@ -487,7 +487,7 @@
                       <span class="export-file-icon">CSV</span>
                       <span class="export-item-copy">
                         <strong>CSV 表格</strong>
-                        <small>9 列，A 列为商品名称</small>
+                        <small>8 列，A 列为商品标识</small>
                       </span>
                     </button>
                     <button class="export-item" type="button" role="menuitem" data-export="txt">
@@ -533,7 +533,7 @@
             <div class="results-footnote">
               <span>按创建时间从新到旧排列。</span>
               <span
-                >下载表格为 9 列 CSV：product_name、product_handle、rating、author、email、body、created_at、photo_url、verified_purchase。</span
+                >下载表格为 8 列 CSV：product_handle、rating、author、email、body、created_at、photo_url、verified_purchase。</span
               >
               <span>仅用于测试、演示与占位数据。姓名与邮箱均为虚构，邮箱使用 example.* 保留域名。</span>
             </div>
@@ -546,7 +546,7 @@
           <span class="footer-mark" aria-hidden="true">✦</span>
           <span>
             <strong>Review Studio</strong>
-            <small>评论工坊 · v1.3.0</small>
+            <small>评论工坊 · v1.3.1</small>
           </span>
         </div>
         <p class="footer-disclaimer">
@@ -599,7 +599,7 @@
             <div>
               <h3>复制或导出</h3>
               <p>
-                点击“下载表格”导出 9 列 CSV，可用 Excel 打开。也可从“更多格式”导出 JSON、TXT，或复制全部 JSON。每条评论右上角也可以单独复制。
+                点击“下载表格”导出 8 列 CSV，可用 Excel 打开。也可从“更多格式”导出 JSON、TXT，或复制全部 JSON。每条评论右上角也可以单独复制。
               </p>
             </div>
           </li>
@@ -610,7 +610,7 @@
           <ul>
             <li>英文姓名随机组合；邮箱仅使用 example.com、example.net、example.org 保留域名，不会指向真实邮箱。</li>
             <li>时间统一为 <code>YYYY-MM-DD HH:mm:ss UTC</code>，按 UTC 日期随机生成时、分、秒。</li>
-            <li>表格 A 列 <code>product_name</code> 是生成这批评论时填写或识别出的商品名称，未填写或无法识别时留空。B 列 <code>product_handle</code> 为商品标识。</li>
+            <li>表格 A 列 <code>product_handle</code> 是生成这批评论时的商品标识。只填写商品名称时会自动生成标识，未填写或无法识别时留空。</li>
             <li><code>photo_url</code> 来自“评论配图链接”，未填写时为空。<code>verified_purchase</code> 固定为 <code>TRUE</code>。</li>
             <li>全部在浏览器本地完成，不上传、不保存；刷新页面后恢复默认设置。</li>
             <li>仅用于测试、演示和占位数据，请勿用于伪造真实用户评价或误导消费者。</li>

@@ -7,7 +7,7 @@
 
 ![Review Studio 界面预览](docs/preview.png)
 
-Review Studio 是一个打开即用的评论素材小工具：填好商品信息，选择评论风格、评分和 UTC 时间范围，就能生成一批自然的英文商品评论。六种口吻、随机英文姓名与邮箱、`YYYY-MM-DD HH:mm:ss UTC` 时间，支持一键下载 **9 列评论导入表格（CSV）**，也可导出 JSON / TXT。
+Review Studio 是一个打开即用的评论素材小工具：填好商品信息，选择评论风格、评分和 UTC 时间范围，就能生成一批自然的英文商品评论。六种口吻、随机英文姓名与邮箱、`YYYY-MM-DD HH:mm:ss UTC` 时间，支持一键下载 **8 列评论导入表格（CSV）**，也可导出 JSON / TXT。
 
 上传到 GitHub 后，可以直接用 GitHub Pages 分享给同事，不需要服务器、数据库或构建步骤；也可以把整个文件夹发给同事，双击 `index.html` 离线使用。
 
@@ -26,7 +26,7 @@ Review Studio 是一个打开即用的评论素材小工具：填好商品信息
   - 4 星好评会附上一句轻微缺点（如包装、说明、到货时间），避免五星文案配四星评分的割裂感。
 - **商品名称 / 链接识别**：可直接粘贴完整商品链接、`products/...` URL 标识符或裸 slug，自动还原成英文商品名；也支持手填英文名称。内置 9 个品类（含宠物用品），商品名与关键词会通过 `{product}`、`{feature}` 占位符嵌入文案。
 - **UTC 时间**：在所选 UTC 日期范围内随机生成时、分、秒，固定输出为 `2026-12-11 06:08:22 UTC` 这种格式；结果按时间从新到旧排列。
-- **评论表格导出**：点击「下载表格」即可导出 9 列 CSV。A 列为商品名称（`product_name`），B 列为商品标识（`product_handle`），其余列按原顺序排列。`verified_purchase` 固定为 `TRUE`，`photo_url` 可通过选填的图片链接自动填充。
+- **评论表格导出**：点击「下载表格」即可导出 8 列 CSV。A 列为商品标识（`product_handle`），H 列为 `verified_purchase`。`verified_purchase` 固定为 `TRUE`，`photo_url` 可通过选填的图片链接自动填充。
 - **附加格式**：一键复制全部 JSON、单条评论复制；「更多格式」可下载 JSON / TXT，CSV 带 UTF-8 BOM，Excel 打开不乱码。
 - **1 至 50 条批量生成**：可一键「换一批」，或用 `⌘ + Enter` / `Ctrl + Enter` 快速重新生成。
 - **本地优先**：所有逻辑都在浏览器内完成，不上传、不保存、不统计；没有外链字体、CDN 或第三方脚本，断网也能用。
@@ -76,10 +76,11 @@ Self-Warming Cordless Pet Bed Mat
 
 | 版本 | CSV 表格 | 下载 |
 | --- | --- | --- |
+| v1.3.1 | 8 列，恢复以商品标识开头的导入格式 | [下载 v1.3.1](https://github.com/GITtansuozhe/review-studio/releases/download/v1.3.1/review-studio-v1.3.1.zip) |
 | v1.3.0 | 9 列，A 列为商品名称，B 列为商品标识 | [下载 v1.3.0](https://github.com/GITtansuozhe/review-studio/releases/download/v1.3.0/review-studio-v1.3.0.zip) |
 | v1.2.0 | 8 列，A 列为商品标识 | [下载 v1.2.0](https://github.com/GITtansuozhe/review-studio/releases/download/v1.2.0/review-studio-v1.2.0.zip) |
 
-将两个版本解压到不同文件夹，双击对应的 `index.html` 即可切换。切换前请先下载需要保留的结果，页面刷新后会重新生成示例。
+将不同版本解压到不同文件夹，双击对应的 `index.html` 即可切换。切换前请先下载需要保留的结果，页面刷新后会重新生成示例。
 
 ## 快速开始
 
@@ -113,7 +114,7 @@ npm start -- --port 4174
 4. **评论时间（UTC）**：选择开始和结束日期。默认最近 30 个 UTC 日；同一日期内会随机生成 00:00:00 至 23:59:59 之间的时间。
 5. **评论配图链接**（可选）：在「评论配图链接」中每行粘贴一个 `http(s)` 图片链接（最多 20 个），生成时会均匀填入表格的 `photo_url` 列；留空则 `photo_url` 为空。
 6. 点击 **「生成 N 条评论」**。在结果区可以：
-   - 点 **「下载表格」** 直接下载 9 列 CSV 表格（字段与列顺序见下方）；
+   - 点 **「下载表格」** 直接下载 8 列 CSV 表格（字段与列顺序见下方）；
    - 点 **「更多格式」** 菜单下载 JSON / CSV / TXT；
    - 点 **「复制 JSON」** 复制整批记录，或点每条评论右上角的复制按钮复制单条 JSON；
    - 点 **「换一批」** 保持当前设置不变，重新随机一批。
@@ -124,15 +125,14 @@ macOS 使用 `⌘ + Enter`，Windows / Linux 使用 `Ctrl + Enter`，在页面�
 
 ### 评论表格（CSV，主格式）
 
-点击结果区的 **「下载表格」**，即可导出 9 列 CSV。A 列记录生成这批评论时使用的商品名称，B 列保留商品标识。生成后如果只修改输入框，已生成的记录仍使用原来的商品名称。
+点击结果区的 **「下载表格」**，即可导出 8 列 CSV。A 列记录生成这批评论时使用的商品标识，不单独导出商品名称。修改输入框后，重新生成才会更新标识。
 
 ```text
-product_name,product_handle,rating,author,email,body,created_at,photo_url,verified_purchase
+product_handle,rating,author,email,body,created_at,photo_url,verified_purchase
 ```
 
 | 列 | 来源 | 说明 |
 | --- | --- | --- |
-| `product_name` | 手填商品名或从商品链接、URL 标识符、裸 slug 识别出的名称 | 每条评论都写入可读的商品名。未填写或无法识别时留空。 |
 | `product_handle` | 商品名称 / 商品链接 / URL 标识符 / 裸 slug | 优先使用链接中的真实 handle；只填普通英文商品名时自动生成小写 slug（如 `Aurora Desk Lamp` → `aurora-desk-lamp`）。导入前请确认它与店铺商品的 handle 完全一致。 |
 | `rating` | 评分 | 1 至 5 的整数。 |
 | `author` | `reviewer_name` | 随机英文姓名，如 `Carter Hayes`。 |
@@ -145,21 +145,21 @@ product_name,product_handle,rating,author,email,body,created_at,photo_url,verifi
 CSV 示例（取一行展示）：
 
 ```csv
-product_name,product_handle,rating,author,email,body,created_at,photo_url,verified_purchase
-Self-Warming Cordless Pet Bed Mat,self-warming-cordless-pet-bed-mat,4,Carter Hayes,chayes49@example.com,"I have used the Self-Warming Cordless Pet Bed Mat regularly for the past three weeks, and it has performed consistently. The warmth is particularly impressive and reflects careful attention to detail. The product arrived in excellent condition and was ready to use with minimal preparation. I wish the instructions were a touch clearer, but it did not take long to figure out. Overall, this is a reliable choice.",2026-12-29 16:53:43 UTC,https://cdn.example.com/reviews/pet-bed-1.jpg,TRUE
+product_handle,rating,author,email,body,created_at,photo_url,verified_purchase
+self-warming-cordless-pet-bed-mat,4,Carter Hayes,chayes49@example.com,"I have used the Self-Warming Cordless Pet Bed Mat regularly for the past three weeks, and it has performed consistently. The warmth is particularly impressive and reflects careful attention to detail. The product arrived in excellent condition and was ready to use with minimal preparation. I wish the instructions were a touch clearer, but it did not take long to figure out. Overall, this is a reliable choice.",2026-12-29 16:53:43 UTC,https://cdn.example.com/reviews/pet-bed-1.jpg,TRUE
 ```
 
 文件特征与注意事项：
 
 - 通过页面「下载表格」得到的文件是 **UTF-8 带 BOM、CRLF 换行** 的 CSV；字段中的逗号、双引号和换行按 RFC 4180 规则转义，Excel / WPS 双击即可打开。
-- 下载文件为 **CSV 表格**。若导入系统仅接受原有的 8 个字段，可在导入副本中删除 A 列。`email`、`photo_url` 是否显示成蓝色可点击超链接，取决于 Excel 或导入系统的自动识别行为，单元格内容本身是完整纯文本。
+- 下载文件为 **CSV 表格**。`email`、`photo_url` 是否显示成蓝色可点击超链接，取决于 Excel 或导入系统的自动识别行为，单元格内容本身是完整纯文本。
 - `photo_url` 留空时该列为空（`...,,TRUE`）；如果评论系统要求每条评论必须带图，请在生成前把真实图片链接填进「评论配图链接」。
 - 记录按 `created_at` 从新到旧排列；同一批内姓名与邮箱均不重复。
-- 若导入平台需要额外列（如 `reply`、`product_id`、`title` 等），可在 `assets/review-generator.js` 的 `CSV_FIELDS` 与 `toCSV()` 中扩展；当前严格输出上述 9 列。
+- 若导入平台需要额外列（如 `reply`、`product_id`、`title` 等），可在 `assets/review-generator.js` 的 `CSV_FIELDS` 与 `toCSV()` 中扩展；当前严格输出上述 8 列。
 
 ### JSON / TXT（附加格式）
 
-点「更多格式」菜单可以下载 JSON、CSV、TXT；「复制 JSON」复制的是完整记录数组。商品名称列 `product_name` 仅用于 CSV。JSON 每条记录仍包含 `title` 与 `style` 等 10 个字段。
+点「更多格式」菜单可以下载 JSON、CSV、TXT；「复制 JSON」复制的是完整记录数组。JSON 每条记录仍包含 `title` 与 `style` 等 10 个字段。
 
 | JSON 字段 | 对应表格列 | 说明 |
 | --- | --- | --- |
@@ -325,7 +325,7 @@ console.log(
 // }
 ```
 
-`generateReviews(options)` 返回记录数组；`options` 可省略，此时默认生成 10 条 `casual` 风格评论，日期范围为最近 30 个 UTC 日。`photoUrls` 可传数组或用换行/逗号分隔的字符串。`seed` 可传字符串或数字，便于复现和自动化测试。`toCSV(records)` 输出的是 9 列导入表格。
+`generateReviews(options)` 返回记录数组；`options` 可省略，此时默认生成 10 条 `casual` 风格评论，日期范围为最近 30 个 UTC 日。`photoUrls` 可传数组或用换行/逗号分隔的字符串。`seed` 可传字符串或数字，便于复现和自动化测试。`toCSV(records)` 输出的是 8 列导入表格。
 
 ## 测试
 
@@ -344,7 +344,7 @@ npm test
 - 完整商品链接、`products/...` URL 标识符、裸 slug 与普通英文名的识别和还原；
 - `product_handle` 提取、`photoUrls` 分配与校验、`verified_purchase` 布尔值；
 - 随机种子复现与参数校验错误码；
-- JSON、9 列导入表 CSV（商品名称、列映射、BOM 与转义）、TXT 序列化。
+- JSON、8 列导入表 CSV（商品标识、列映射、BOM 与转义）、TXT 序列化。
 
 页面交互（下载 CSV 表格、复制、校验、弹窗、移动端布局）已在 Chrome 159 的桌面与移动视口中实测通过。页面使用 `<dialog>`、`replaceChildren` 等现代浏览器 API，面向近两年的 Chrome、Edge、Firefox 和 Safari；如果在单位统一使用的旧浏览器里打开，建议先试用一次。
 
