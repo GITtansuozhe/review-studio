@@ -20,6 +20,7 @@
     "verified_purchase",
   ];
   const CSV_FIELDS = [
+    "product_name",
     "product_handle",
     "rating",
     "author",
@@ -875,7 +876,11 @@
     }
 
     entries.sort((left, right) => right.timestampMs - left.timestampMs);
-    return entries.map((entry) => entry.record);
+    return entries.map(({ record }) => {
+      // 随这批评论保留生成时的商品名。非枚举属性不会改变 JSON 导出或单条复制。
+      Object.defineProperty(record, "product_name", { value: validated.productName || "" });
+      return record;
+    });
   }
 
   function toJSON(records) {
@@ -906,6 +911,7 @@
           : record.verified_purchase !== false &&
             String(record.verified_purchase).toUpperCase() !== "FALSE";
       const row = {
+        product_name: record.product_name ?? titleCaseProductSlug(record.product_handle || ""),
         product_handle: record.product_handle || "",
         rating: record.rating,
         author: record.reviewer_name || record.author || "",

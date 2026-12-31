@@ -589,7 +589,7 @@ test("JSON 导出可解析且与记录一致", () => {
   assert.throws(() => generator.toJSON("not-array"), (error) => error.code === "INVALID_RECORDS");
 });
 
-test("CSV 导出为 8 列评论导入表格并正确转义、支持 BOM", () => {
+test("CSV 导出为 9 列评论导入表格并正确转义、支持 BOM", () => {
   const records = [
     {
       reviewer_name: 'Doe, "Jane"',
@@ -606,14 +606,15 @@ test("CSV 导出为 8 列评论导入表格并正确转义、支持 BOM", () => 
   ];
   const csv = generator.toCSV(records);
   const expected =
-    'product_handle,rating,author,email,body,created_at,photo_url,verified_purchase\r\n' +
-    'self-warming-cordless-pet-bed-mat,5,"Doe, ""Jane""",jane@example.com,"Great, really ""good""\nSecond line",2026-12-11 06:08:22 UTC,"https://cdn.example.com/reviews/a.jpg?w=800,fit=crop",TRUE\r\n';
+    'product_name,product_handle,rating,author,email,body,created_at,photo_url,verified_purchase\r\n' +
+    'Self-Warming Cordless Pet Bed Mat,self-warming-cordless-pet-bed-mat,5,"Doe, ""Jane""",jane@example.com,"Great, really ""good""\nSecond line",2026-12-11 06:08:22 UTC,"https://cdn.example.com/reviews/a.jpg?w=800,fit=crop",TRUE\r\n';
   assert.equal(csv, expected);
   const withBom = generator.toCSV(records, { bom: true });
   assert.equal(withBom.charCodeAt(0), 0xfeff);
   assert.equal(withBom.slice(1), expected);
 
   assert.deepEqual(generator.csvFields, [
+    "product_name",
     "product_handle",
     "rating",
     "author",
@@ -635,12 +636,12 @@ test("CSV 导出为 8 列评论导入表格并正确转义、支持 BOM", () => 
   assert.equal(lines.length, 4);
   assert.equal(
     lines[0],
-    "product_handle,rating,author,email,body,created_at,photo_url,verified_purchase"
+    "product_name,product_handle,rating,author,email,body,created_at,photo_url,verified_purchase"
   );
   assert.ok(
     lines.slice(1).every(
       (line) =>
-        line.startsWith("self-warming-cordless-pet-bed-mat,") &&
+        line.startsWith("Self-Warming Cordless Pet Bed Mat,self-warming-cordless-pet-bed-mat,") &&
         line.endsWith(",https://cdn.example.com/reviews/a.jpg,TRUE")
     )
   );
@@ -652,6 +653,26 @@ test("CSV 导出为 8 列评论导入表格并正确转义、支持 BOM", () => 
   const defaultFlag = generator.toCSV([{ ...records[0], verified_purchase: undefined }]);
   assert.ok(defaultFlag.trimEnd().split("\r\n")[1].endsWith(",TRUE"));
   assert.throws(() => generator.toCSV("not-array"), (error) => error.code === "INVALID_RECORDS");
+});
+
+test("CSV 的 A 列保留生成时的商品名，B 列保留标识，JSON 字段不变", () => {
+  const handle = "kawaii-self-adhesive-cat-scratcher-mat-felt-pad";
+  const name = "Kawaii Self-Adhesive Cat Scratcher Mat Felt Pad";
+  const records = generate({ count: 25, productName: handle });
+  const lines = generator.toCSV(records).trimEnd().split("\r\n").slice(1);
+  assert.equal(lines.length, 25);
+  assert.ok(lines.every((line) => line.startsWith(`${name},${handle},`)));
+
+  const [manual] = generate({ count: 1, productName: 'The iPad Stand, "Mini"' });
+  const [blank] = generate({ count: 1, productName: "" });
+  const [unrecognized] = generate({ count: 1, productName: "https://example.com/" });
+  const mixed = [manual, blank, unrecognized, records[0]];
+  const rows = generator.toCSV(mixed).split("\r\n");
+  assert.ok(rows[1].startsWith('"The iPad Stand, ""Mini""",the-ipad-stand-mini,'));
+  assert.ok(rows[2].startsWith(",,"));
+  assert.ok(rows[3].startsWith(",,"));
+  assert.ok(rows[4].startsWith(`${name},${handle},`));
+  assert.ok(!generator.toJSON(mixed).includes('"product_name"'));
 });
 
 test("TXT 导出包含完整字段且编号连续", () => {

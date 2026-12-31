@@ -708,7 +708,7 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
     showToast(
       kind === "csv"
-        ? "已开始下载 CSV 表格（8 列）。"
+        ? `已开始下载 CSV 表格（${generator.csvFields.length} 列），A 列为商品名称。`
         : `已开始下载 ${kind.toUpperCase()} 文件。`
     );
   }
